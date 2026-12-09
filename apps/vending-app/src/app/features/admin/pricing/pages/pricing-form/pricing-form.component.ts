@@ -31,7 +31,6 @@ export class PricingFormComponent implements OnInit {
   readonly saveError = signal<string | null>(null);
 
   readonly form = this.formBuilder.nonNullable.group({
-    systemProductId: ['', [Validators.required, Validators.maxLength(64)]],
     systemProductName: ['', [Validators.required, Validators.maxLength(255)]],
     vendPrice: [0.01, [Validators.required, Validators.min(0.01), Validators.max(1_000_000)]],
     productName: ['', [Validators.required, Validators.maxLength(255)]],
@@ -79,7 +78,6 @@ export class PricingFormComponent implements OnInit {
     this.pricingService.getById(id).subscribe({
       next: (item) => {
         this.form.patchValue({
-          systemProductId: item.systemProductId,
           systemProductName: item.systemProductName,
           vendPrice: item.vendPrice,
           productName: item.productName,

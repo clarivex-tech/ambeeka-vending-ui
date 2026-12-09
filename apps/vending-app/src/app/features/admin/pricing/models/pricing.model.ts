@@ -9,7 +9,6 @@ export interface PricingItem {
 }
 
 export interface SavePricingRequest {
-  systemProductId: string;
   systemProductName: string;
   vendPrice: number;
   productName: string;

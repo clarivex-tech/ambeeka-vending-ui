@@ -43,7 +43,12 @@ export class PricingListComponent implements OnInit {
   readonly columnDefs: ColDef<PricingItem>[] = [
     {
       field: 'productName',
-      headerName: 'Product name',
+      headerName: 'Input Product name',
+      minWidth: 200,
+    },
+    {
+      field: 'systemProductName',
+      headerName: 'Display product name',
       minWidth: 200,
     },
     {
