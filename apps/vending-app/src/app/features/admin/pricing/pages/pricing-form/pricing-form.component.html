@@ -3,7 +3,7 @@
     <div>
       <a routerLink="/admin/pricing" class="pricing-form-page__back">← Pricing</a>
       <h2>{{ isEditMode ? 'Edit pricing' : 'Add pricing' }}</h2>
-      <p>Enter the system product details and vending price.</p>
+      <p>Enter the product names and vending price.</p>
     </div>
   </header>
 
@@ -16,30 +16,8 @@
       }
 
       <div class="pricing-form__grid">
-        @if (!isEditMode) {
         <div class="form-field">
-          <label for="systemProductId">System product ID</label>
-          <input
-            id="systemProductId"
-            pInputText
-            formControlName="systemProductId"
-            maxlength="64"
-            autocomplete="off"
-          />
-          @if (controlInvalid('systemProductId')) {
-            <small class="form-field__error">
-              @if (form.controls.systemProductId.hasError('required')) {
-                System product ID is required.
-              } @else {
-                Maximum length is 64 characters.
-              }
-            </small>
-          }
-        </div>
-        }
-
-        <div class="form-field">
-          <label for="systemProductName">System product name</label>
+          <label for="systemProductName">Display product name</label>
           <input
             id="systemProductName"
             pInputText
@@ -50,7 +28,7 @@
           @if (controlInvalid('systemProductName')) {
             <small class="form-field__error">
               @if (form.controls.systemProductName.hasError('required')) {
-                System product name is required.
+                Display product name is required.
               } @else {
                 Maximum length is 255 characters.
               }
@@ -59,7 +37,7 @@
         </div>
 
         <div class="form-field">
-          <label for="productName">Product name</label>
+          <label for="productName">Input Product name</label>
           <input
             id="productName"
             pInputText
@@ -70,7 +48,7 @@
           @if (controlInvalid('productName')) {
             <small class="form-field__error">
               @if (form.controls.productName.hasError('required')) {
-                Product name is required.
+                Input Product name is required.
               } @else {
                 Maximum length is 255 characters.
               }
