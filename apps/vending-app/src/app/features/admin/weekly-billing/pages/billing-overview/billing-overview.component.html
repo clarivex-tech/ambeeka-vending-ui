@@ -124,7 +124,7 @@
             @if (week.rows.length > 0) {
               <div class="table-scroll">
                 <table>
-                  <thead><tr><th>Settlement time</th><th>Source product</th><th>Matched product</th><th>Price</th><th>Free item</th><th>Net price</th><th>Settlement</th><th>Review</th></tr></thead>
+                  <thead><tr><th>Settlement time</th><th>Input Product Name</th><th>Display Product Name</th><th>Price</th><th>Free item</th><th>Net price</th><th>Settlement</th><th>Review</th></tr></thead>
                   <tbody>
                     @for (row of week.rows; track row.transactionId) {
                       <tr [class.row-review]="row.highlightForReview">
@@ -150,7 +150,7 @@
               @if (week.unmatchedRows.length > 0) {
                 <div class="table-scroll">
                   <table>
-                    <thead><tr><th>Settlement time</th><th>Source product</th><th>Settlement</th><th>Reason</th></tr></thead>
+                    <thead><tr><th>Settlement time</th><th>Input Product Name</th><th>Settlement</th><th>Reason</th></tr></thead>
                     <tbody>
                       @for (row of week.unmatchedRows; track row.transactionId) {
                         <tr class="unmatched-row">
